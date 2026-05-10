@@ -41,6 +41,7 @@ export interface OrderItem {
 
 export interface Order {
   orderId: string;
+  invoiceNumber?: string;
   userId: string;
   items: OrderItem[];
   pembeli: {
@@ -62,4 +63,16 @@ export interface Order {
   total: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface Customer {
+  id: string;
+  namaLengkap: string;
+  nomorHP: string;
+  email: string;
+  alamatLengkap: string;
+  avatarUrl?: string;
+  totalPesanan: number;
+  totalBelanja: number;
+  createdAt: string;
 }

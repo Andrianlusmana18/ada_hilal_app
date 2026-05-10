@@ -8,40 +8,88 @@ interface KPICardProps {
   delta?: number;
   hint?: string;
   icon: LucideIcon;
-  tone?: "primary" | "gold" | "success" | "destructive";
+  tone?: "primary" | "accent" | "success" | "destructive";
+  loading?: boolean;
 }
 
 const tones = {
-  primary: "bg-primary/10 text-primary",
-  gold: "bg-[var(--gold)]/15 text-[var(--gold-foreground)]",
-  success: "bg-success/10 text-success",
-  destructive: "bg-destructive/10 text-destructive",
+  primary: {
+    bg: "bg-primary/15",
+    text: "text-primary",
+    border: "border-primary/30",
+    iconBg: "bg-primary/20 text-primary"
+  },
+  accent: {
+    bg: "bg-accent/15",
+    text: "text-accent",
+    border: "border-accent/30",
+    iconBg: "bg-accent/20 text-accent"
+  },
+  success: {
+    bg: "bg-success/15",
+    text: "text-success",
+    border: "border-success/30",
+    iconBg: "bg-success/20 text-success"
+  },
+  destructive: {
+    bg: "bg-destructive/15",
+    text: "text-destructive",
+    border: "border-destructive/30",
+    iconBg: "bg-destructive/20 text-destructive"
+  },
 };
 
-export function KPICard({ label, value, delta, hint, icon: Icon, tone = "primary" }: KPICardProps) {
+export function KPICard({
+  label,
+  value,
+  delta,
+  hint,
+  icon: Icon,
+  tone = "primary",
+  loading = false,
+}: KPICardProps) {
   const positive = (delta ?? 0) >= 0;
+  const toneStyles = tones[tone];
+  
   return (
-    <Card className="group relative overflow-hidden border-border/60 p-5 shadow-[var(--shadow-soft)] transition-all hover:shadow-[var(--shadow-card)]">
-      <div className="flex items-start justify-between gap-3">
-        <div className={cn("flex h-11 w-11 items-center justify-center rounded-xl", tones[tone])}>
-          <Icon className="h-5 w-5" />
+    <Card className={cn(
+      "group relative overflow-hidden border p-5 transition-all duration-300 hover:shadow-[var(--shadow-card)] hover:-translate-y-1",
+      toneStyles.border,
+      "shadow-[var(--shadow-soft)]"
+    )}>
+      <div className={cn("absolute inset-0 opacity-5 group-hover:opacity-10 transition-opacity", toneStyles.bg)} />
+      <div className="relative flex items-start justify-between gap-3">
+        <div className={cn("flex h-12 w-12 items-center justify-center rounded-lg font-semibold", toneStyles.iconBg)}>
+          <Icon className="h-6 w-6" />
         </div>
         {typeof delta === "number" && (
           <span
             className={cn(
-              "inline-flex items-center gap-0.5 rounded-full px-2 py-1 text-xs font-semibold",
-              positive ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive",
+              "inline-flex items-center gap-0.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap",
+              positive ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive",
             )}
           >
-            {positive ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+            {positive ? (
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            ) : (
+              <ArrowDownRight className="h-3.5 w-3.5" />
+            )}
             {Math.abs(delta)}%
           </span>
         )}
       </div>
-      <div className="mt-4">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
-        <p className="mt-1 text-2xl font-bold tracking-tight text-foreground">{value}</p>
-        {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+      <div className="mt-5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          {label}
+        </p>
+        <p className="mt-2 text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+          {loading ? (
+            <span className="inline-block h-8 w-24 bg-muted rounded animate-pulse" />
+          ) : (
+            value
+          )}
+        </p>
+        {hint && <p className="mt-2 text-xs text-muted-foreground">{hint}</p>}
       </div>
     </Card>
   );

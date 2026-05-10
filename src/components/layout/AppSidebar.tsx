@@ -42,15 +42,15 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" className="border-r-0">
-      <SidebarHeader className="bg-sidebar text-sidebar-foreground">
-        <Link to="/" className="flex items-center gap-3 px-2 py-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--gold)] to-[oklch(0.7_0.16_65)] font-bold text-[var(--gold-foreground)] shadow-[var(--shadow-gold)]">
+      <SidebarHeader className="bg-sidebar text-sidebar-foreground border-b border-sidebar-border/50 py-4">
+        <Link to="/" className="flex items-center gap-3 px-2 group">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accent/80 font-bold text-accent-foreground shadow-lg shadow-accent/50 group-hover:shadow-accent/70 transition-shadow">
             AH
           </div>
           <div className="grid leading-tight group-data-[collapsible=icon]:hidden">
-            <span className="text-base font-bold tracking-wide">ADA HILAL</span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-sidebar-foreground/60">
-              Admin Panel
+            <span className="text-sm font-bold tracking-wider text-sidebar-foreground">ADA HILAL</span>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-sidebar-foreground/70">
+              Toko Sembako
             </span>
           </div>
         </Link>
@@ -67,7 +67,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={active}
-                      className={`h-11 rounded-xl text-sidebar-foreground/80 transition-all hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-[var(--gold)] data-[active=true]:text-[var(--gold-foreground)] data-[active=true]:shadow-[var(--shadow-gold)] data-[active=true]:font-semibold`}
+                      className={`h-10 rounded-lg text-sidebar-foreground/80 transition-all duration-200 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground data-[active=true]:shadow-lg data-[active=true]:shadow-accent/50 data-[active=true]:font-semibold`}
                     >
                       <Link to={item.url}>
                         <item.icon className="h-[18px] w-[18px]" />
@@ -82,10 +82,10 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="bg-sidebar">
+      <SidebarFooter className="bg-sidebar border-t border-sidebar-border/50">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton className="h-11 rounded-xl text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground">
+            <SidebarMenuButton className="h-10 rounded-lg text-sidebar-foreground/80 hover:bg-destructive/20 hover:text-destructive transition-all duration-200">
               <LogOut className="h-[18px] w-[18px]" />
               <span>Keluar</span>
             </SidebarMenuButton>
